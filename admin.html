@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UZHOV · Адмін</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-root="./" data-page="admin">
+<header id="site-header"></header>
+
+<main>
+  <section class="page-head">
+    <div class="container">
+      <h1>Адмін</h1>
+      <p id="who" class="muted"></p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="container">
+
+      <p id="denied" class="msg error" hidden>Немає доступу. Ця сторінка тільки для власника та редакторів.</p>
+
+      <div id="panel" hidden>
+
+        <div id="roles-section" class="panel" hidden>
+          <h3>Статуси користувачів</h3>
+          <p class="muted" style="margin-bottom:24px">Введіть email і статус. Якщо людина ще не зареєструвалась, статус застосується при її реєстрації. Усі, кому статус не призначено, є відвідувачами.</p>
+          <form id="role-form" class="form">
+            <div class="field">
+              <label for="role-email">Email</label>
+              <input id="role-email" name="email" type="email" required>
+            </div>
+            <div class="field">
+              <label for="role-select">Статус</label>
+              <select id="role-select" name="role">
+                <option value="editor">Редактор</option>
+                <option value="visitor">Відвідувач</option>
+                <option value="owner">Власник</option>
+              </select>
+            </div>
+            <button class="btn" type="submit">Зберегти статус</button>
+            <p id="role-msg" class="msg"></p>
+          </form>
+          <table id="profiles-table">
+            <thead><tr><th>Email</th><th>Статус</th><th>Реєстрація</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="panel">
+          <h3>Нова новина</h3>
+          <form id="news-form" class="form" style="max-width:none">
+            <div class="field">
+              <label for="title_uk">Заголовок</label>
+              <input id="title_uk" name="title_uk" required>
+            </div>
+            <div class="field">
+              <label for="body_uk">Опис</label>
+              <textarea id="body_uk" name="body_uk"></textarea>
+            </div>
+            <div class="field">
+              <label for="link">Посилання на сторінку (відносно сайту, наприклад models/project-one/)</label>
+              <input id="link" name="link" placeholder="models/project-one/">
+            </div>
+            <label class="checkbox"><input type="checkbox" name="is_published" checked> Опублікувати</label>
+            <button class="btn accent" type="submit">Додати новину</button>
+            <p id="news-msg" class="msg"></p>
+          </form>
+          <table id="news-table">
+            <thead><tr><th>Заголовок</th><th>Дата</th><th>Стан</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script type="module">
+  import './js/admin.js';
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UZHOV · Головна</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-root="./" data-page="home">
+<header id="site-header"></header>
+
+<main>
+  <section class="hero">
+    <img class="bg" src="assets/project-one/case-design.png" alt="">
+    <div class="hero-content">
+      <h1>UZHOV</h1>
+      <p class="tagline">Quiet form · Purposeful detail · Enduring character</p>
+      <div class="btn-row">
+        <a class="btn" href="models/">Models</a>
+        <a class="btn" href="movements/">Movements</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container split">
+      <div class="reveal">
+        <h2>Про бренд</h2>
+        <p class="muted">UZHOV створює механічні годинники, у яких важлива кожна деталь: від форми корпусу до руху стрілок. Ми поєднуємо класичну точність механіки з сучасною мовою дизайну.</p>
+        <p class="muted" style="margin-top:16px">Девіз бренду: <em>Labor solus ad astra ducit</em>, тобто лише праця веде до зірок.</p>
+      </div>
+      <div class="reveal">
+        <img src="assets/project-one/case-design.png" alt="UZHOV Project One, дизайн корпусу">
+      </div>
+    </div>
+  </section>
+
+  <section id="mission">
+    <div class="container">
+      <h2 class="reveal">Мета</h2>
+      <div class="grid">
+        <article class="card reveal">
+          <h3>Форма</h3>
+          <p class="muted">Стримана геометрія без зайвого. Годинник має бути тихим, але впізнаваним.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Деталь</h3>
+          <p class="muted">Кожен елемент має функцію: від стрілок і циферблата до коронки та кріплення механізму.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Характер</h3>
+          <p class="muted">Годинник, який не втрачає сенсу з роками, як і процес, за яким він створюється.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="new">
+    <div class="container">
+      <h2 class="reveal">New</h2>
+      <div id="news-box"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="reveal">Розділи</h2>
+      <div class="grid">
+        <a class="card reveal" href="models/"><h3>Models</h3><p class="muted">Проєкти бренду, починаючи з Uzhov Project One.</p></a>
+        <a class="card reveal" href="concepts/"><h3>Concepts</h3><p class="muted">Паперові концепти, з яких починалася робота.</p></a>
+        <a class="card reveal" href="programs/"><h3>Programs</h3><p class="muted">Програми, які ми використовуємо в роботі.</p></a>
+        <a class="card reveal" href="movements/"><h3>Movements</h3><p class="muted">Механізм Miyota 82S0 і документація до нього.</p></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script type="module">
+  import { initPage } from './js/common.js';
+  import './js/home.js';
+  initPage();
+</script>
+</body>
+</html>
