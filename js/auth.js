@@ -42,7 +42,13 @@ form.addEventListener('submit', async (e) => {
 
   try {
     if (mode === 'register') {
-      const { error } = await sb.auth.signUp({ email, password });
+      // Після підтвердження email користувач має повернутися на сторінку входу сайту
+      const redirectTo = new URL('login.html', location.href).href;
+      const { error } = await sb.auth.signUp({
+        email,
+        password,
+        options: { emailRedirectTo: redirectTo },
+      });
       if (error) return showMsg('Помилка: ' + error.message, true);
       setMode('login');
       showMsg('Акаунт створено. Підтвердіть email за посиланням у листі, потім увійдіть.');
