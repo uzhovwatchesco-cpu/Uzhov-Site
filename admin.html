@@ -74,6 +74,27 @@
           </table>
         </div>
 
+        <div class="panel">
+          <h3>Фото для розділів Project One</h3>
+          <p class="muted" style="margin-bottom:24px">Оберіть розділ і фото (можна кілька одразу). Вони з’являться на сторінці після завантаження. Нові фото додаються в кінець.</p>
+          <form id="gallery-form" class="form" style="max-width:none">
+            <div class="field">
+              <label for="gallery-folder">Розділ</label>
+              <select id="gallery-folder" name="folder"></select>
+            </div>
+            <div class="field">
+              <label for="gallery-files">Фото</label>
+              <input id="gallery-files" name="files" type="file" accept="image/*" multiple required>
+            </div>
+            <button class="btn accent" type="submit">Завантажити</button>
+            <p id="gallery-msg" class="msg"></p>
+          </form>
+          <table id="gallery-table">
+            <thead><tr><th>Фото</th><th>Порядок</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
       </div>
     </div>
   </section>
