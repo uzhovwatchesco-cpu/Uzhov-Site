@@ -1,7 +1,6 @@
-// Автоматична галерея: показує фото з папки assets/project-one/<папка>/
-// Фото називаються 01.jpg, 02.jpg, 03.jpg … (можна також .jpeg, .png, .webp).
-// Нумерація має йти без пропусків. Нові фото з’являються після перетягування папки на Netlify.
+import { sb } from './common.js';
 
+// Галерея: спершу фото зі старих файлів (01.jpg, 02.jpg …), потім фото, завантажені через адмінку.
 const EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp'];
 
 function tryLoad(url) {
@@ -21,24 +20,40 @@ async function findImage(base, number) {
   return null;
 }
 
+async function loadLegacy(base) {
+  const items = [];
+  for (let i = 1; i <= 99; i++) {
+    const number = String(i).padStart(2, '0');
+    const url = await findImage(base, number);
+    if (!url) break;
+    items.push(url);
+  }
+  return items;
+}
+
+async function loadUploaded(folder) {
+  const { data, error } = await sb
+    .from('gallery_photos')
+    .select('public_url, position')
+    .eq('folder', folder)
+    .order('position', { ascending: true });
+  if (error || !data) return [];
+  return data.map(p => p.public_url);
+}
+
 export async function initGallery() {
   const box = document.getElementById('gallery');
   if (!box) return;
 
   const folder = box.dataset.folder;
   const base = `${document.body.dataset.root}assets/project-one/${folder}/`;
-  const items = [];
 
-  for (let i = 1; i <= 99; i++) {
-    const number = String(i).padStart(2, '0');
-    const url = await findImage(base, number);
-    if (!url) break;
-    items.push({ url, number });
-  }
+  const [legacy, uploaded] = await Promise.all([loadLegacy(base), loadUploaded(folder)]);
+  const urls = [...legacy, ...uploaded];
 
   box.innerHTML = '';
 
-  if (items.length === 0) {
+  if (urls.length === 0) {
     const p = document.createElement('div');
     p.className = 'placeholder';
     p.textContent = 'Матеріали з’являться найближчим часом.';
@@ -48,7 +63,8 @@ export async function initGallery() {
 
   const grid = document.createElement('div');
   grid.className = 'grid';
-  items.forEach(({ url, number }) => {
+  urls.forEach((url, i) => {
+    const number = String(i + 1).padStart(2, '0');
     const fig = document.createElement('figure');
     fig.className = 'figure reveal in';
     const img = document.createElement('img');
