@@ -47,7 +47,7 @@ header.site {
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
-.site-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.site-inner { position: relative; display: flex; align-items: center; justify-content: space-between; height: 72px; }
 .logo { font-family: 'Cormorant Garamond', serif; font-size: 26px; letter-spacing: 0.35em; }
 nav.main { display: flex; flex-wrap: wrap; justify-content: flex-end; }
 nav.main a {
@@ -59,6 +59,20 @@ nav.main a {
   transition: color 0.3s;
 }
 nav.main a:hover, nav.main a.active { color: var(--fg); }
+
+/* Кнопка меню (показується тільки на телефоні) */
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--fg);
+  font-size: 20px;
+  cursor: pointer;
+}
 
 /* Footer */
 .footer {
@@ -247,10 +261,47 @@ th { color: var(--muted); font-weight: 400; letter-spacing: 0.08em; text-transfo
 }
 .small-btn:hover { color: var(--accent); border-color: var(--accent); }
 
+/* Телефон */
 @media (max-width: 760px) {
+  .container { padding: 0 16px; }
+  .site-inner { height: 64px; }
+  .logo { font-size: 20px; letter-spacing: 0.3em; }
+  .menu-toggle { display: flex; }
+
+  nav.main {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 8px 16px 16px;
+  }
+  nav.main.open { display: flex; }
+  nav.main a {
+    margin: 0;
+    padding: 14px 0;
+    font-size: 13px;
+    border-bottom: 1px solid var(--line);
+  }
+  nav.main a:last-child { border-bottom: none; }
+
+  section, .section { padding: 64px 0; }
+  .page-head { padding: 56px 0 24px; }
+  .hero { min-height: 70vh; }
   .split { grid-template-columns: 1fr; gap: 32px; }
-  nav.main a { margin-left: 14px; font-size: 11px; }
-  .logo { font-size: 20px; }
-  .site-inner { height: auto; padding: 14px 0; flex-direction: column; gap: 10px; }
-  section, .section { padding: 72px 0; }
+  .btn-row { flex-direction: column; align-items: stretch; }
+  .btn-row .btn { text-align: center; }
+  .news-card { padding: 24px; }
+  .card { padding: 22px; }
+  .panel { padding: 20px; overflow-x: auto; }
+  .subnav a { padding: 8px 12px; }
+}
+
+/* Дуже вузькі екрани */
+@media (max-width: 380px) {
+  h1 { font-size: 38px; }
+  h2 { font-size: 30px; }
 }
