@@ -33,11 +33,25 @@ function renderHeader() {
   header.innerHTML = `
     <div class="container site-inner">
       <a class="logo" href="${root}">UZHOV</a>
-      <nav class="main">
+      <button class="menu-toggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="main-nav">☰</button>
+      <nav class="main" id="main-nav">
         ${NAV.map(n => `<a href="${root}${n.href}" class="${active === n.key ? 'active' : ''}">${n.label}</a>`).join('')}
         <a href="${root}login.html" id="auth-link">Вхід</a>
       </nav>
     </div>`;
+
+  // Меню на телефоні: відкриття/закриття і закриття після вибору пункту
+  const toggle = header.querySelector('.menu-toggle');
+  const nav = header.querySelector('#main-nav');
+
+  const setOpen = (open) => {
+    nav.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? '✕' : '☰';
+  };
+
+  toggle.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
 }
 
 function renderFooter() {
