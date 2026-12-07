@@ -32,7 +32,7 @@ function renderHeader() {
   header.className = 'site';
   header.innerHTML = `
     <div class="container site-inner">
-      <a class="logo" href="${root}">UZHOV</a>
+      <a class="logo" href="${root}" aria-label="UZHOV"><img class="logo-mark" src="${root}assets/logo/rhino-black.png" alt="UZHOV"></a>
       <button class="menu-toggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="main-nav">☰</button>
       <nav class="main" id="main-nav">
         ${NAV.map(n => `<a href="${root}${n.href}" class="${active === n.key ? 'active' : ''}">${n.label}</a>`).join('')}
@@ -61,6 +61,7 @@ function renderFooter() {
   const translateUrl = 'https://translate.google.com/translate?sl=uk&tl=en&u=' + encodeURIComponent(location.href);
   footer.innerHTML = `
     <div class="container">
+      <img class="logo-mark footer-mark" src="${root}assets/logo/rhino-black.png" alt="">
       <p>© ${new Date().getFullYear()} UZHOV · Labor solus ad astra ducit</p>
       <p class="translate"><a href="${translateUrl}" target="_blank" rel="noopener">Read in English (Google Translate)</a></p>
     </div>`;
@@ -85,7 +86,17 @@ async function refreshAuthLink() {
   }
 }
 
+function setFavicon() {
+  if (document.querySelector('link[rel="icon"]')) return;
+  const link = document.createElement('link');
+  link.rel = 'icon';
+  link.type = 'image/png';
+  link.href = (document.body.dataset.root || './') + 'assets/logo/favicon.png';
+  document.head.append(link);
+}
+
 export function initPage() {
+  setFavicon();
   renderHeader();
   renderFooter();
   refreshAuthLink();
