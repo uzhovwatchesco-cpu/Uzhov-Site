@@ -58,7 +58,12 @@ function renderFooter() {
   const footer = document.getElementById('site-footer');
   if (!footer) return;
   footer.className = 'footer';
-  footer.innerHTML = `<div class="container">© ${new Date().getFullYear()} UZHOV · Labor solus ad astra ducit</div>`;
+  const translateUrl = 'https://translate.google.com/translate?sl=uk&tl=en&u=' + encodeURIComponent(location.href);
+  footer.innerHTML = `
+    <div class="container">
+      <p>© ${new Date().getFullYear()} UZHOV · Labor solus ad astra ducit</p>
+      <p class="translate"><a href="${translateUrl}" target="_blank" rel="noopener">Read in English (Google Translate)</a></p>
+    </div>`;
 }
 
 async function refreshAuthLink() {
