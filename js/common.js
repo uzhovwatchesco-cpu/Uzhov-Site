@@ -2,6 +2,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
 import { initAssistant } from './assistant.js';
 import { initSearch } from './search.js';
+import { initMotion } from './motion.js';
 
 export const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -122,9 +123,5 @@ export function initPage() {
   refreshAuthLink();
   initAssistant();
   initSearch();
-  const io = new IntersectionObserver(
-    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }),
-    { threshold: 0.15 }
-  );
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  initMotion();
 }
