@@ -62,17 +62,15 @@ export async function initGallery() {
   }
 
   const grid = document.createElement('div');
-  grid.className = 'grid';
+  grid.className = 'thumbs';
   urls.forEach((url, i) => {
     const number = String(i + 1).padStart(2, '0');
     const fig = document.createElement('figure');
-    fig.className = 'figure reveal in';
+    fig.className = 'thumb';
     const img = document.createElement('img');
     img.src = url;
     img.alt = `Фото ${number}`;
-    const cap = document.createElement('figcaption');
-    cap.textContent = `Фото ${number}`;
-    fig.append(img, cap);
+    fig.append(img);
     grid.append(fig);
   });
   box.append(grid);

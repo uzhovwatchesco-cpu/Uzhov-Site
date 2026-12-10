@@ -1,19 +1,24 @@
-// Питання про ім'я та привітання за ім'ям.
-// Ім'я зберігається лише в браузері цього відвідувача (localStorage).
+// Питання про ім'я та привітання: лише коли відвідувач прийшов з Google.
+// Ім'я зберігається в браузері (localStorage). Один раз за вкладку (sessionStorage).
 const NAME_KEY = 'uzhov_visitor_name';
-const SKIP_KEY = 'uzhov_name_skipped';
+const DONE_KEY = 'uzhov_greeting_done';
 
-function readStorage(key) {
-  try { return localStorage.getItem(key) || ''; } catch { return ''; }
+function store(kind, key, value) {
+  try {
+    const s = kind === 'local' ? localStorage : sessionStorage;
+    if (value === undefined) return s.getItem(key) || '';
+    s.setItem(key, value);
+  } catch { /* приватний режим або заблоковано: просто нічого не зберігаємо */ }
+  return value || '';
 }
-function writeStorage(key, value) {
-  try { localStorage.setItem(key, value); } catch { /* приватний режим: нічого не робимо */ }
-}
-function readSession(key) {
-  try { return sessionStorage.getItem(key) || ''; } catch { return ''; }
-}
-function writeSession(key, value) {
-  try { sessionStorage.setItem(key, value); } catch { /* ігноруємо */ }
+
+function cameFromGoogle() {
+  try {
+    const ref = document.referrer;
+    if (!ref) return false;
+    const host = new URL(ref).hostname;
+    return /(^|\.)google\./.test(host);
+  } catch { return false; }
 }
 
 function el(tag, attrs = {}, text = '') {
@@ -50,28 +55,28 @@ function askName(onDone) {
   document.body.append(overlay);
   input.focus();
 
-  const close = () => overlay.remove();
-
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const name = input.value.trim();
     if (!name) return;
-    writeStorage(NAME_KEY, name);
-    close();
+    store('local', NAME_KEY, name);
+    overlay.remove();
     onDone(name);
   });
-  skip.addEventListener('click', () => {
-    writeSession(SKIP_KEY, '1'); // запитаємо знову при наступному відкритті вкладки
-    close();
-  });
+  skip.addEventListener('click', () => overlay.remove());
 }
 
 export function initAssistant() {
-  const name = readStorage(NAME_KEY);
+  // Уже вітали в цій вкладці (перезавантаження сторінки) — нічого не робимо.
+  if (store('session', DONE_KEY)) return;
+  // Лише вхід із Google. Переходи між сторінками сайту й прямі заходи не вітають.
+  if (!cameFromGoogle()) return;
 
+  store('session', DONE_KEY, '1');
+  const name = store('local', NAME_KEY);
   if (name) {
     showToast(`Привіт, ${name}!`);
-  } else if (!readSession(SKIP_KEY)) {
+  } else {
     askName((newName) => showToast(`Привіт, ${newName}!`));
   }
 }

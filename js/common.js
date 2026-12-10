@@ -1,6 +1,7 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
 import { initAssistant } from './assistant.js';
+import { initSearch } from './search.js';
 
 export const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -34,6 +35,7 @@ function renderHeader() {
   header.innerHTML = `
     <div class="container site-inner">
       <a class="logo" href="${root}" aria-label="UZHOV"><img class="logo-mark" src="${root}assets/logo/rhino-black.png" alt="UZHOV"></a>
+      <button class="search-toggle" type="button" aria-label="Пошук">Пошук</button>
       <button class="menu-toggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="main-nav">☰</button>
       <nav class="main" id="main-nav">
         ${NAV.map(n => `<a href="${root}${n.href}" class="${active === n.key ? 'active' : ''}">${n.label}</a>`).join('')}
@@ -119,6 +121,7 @@ export function initPage() {
   renderFooter();
   refreshAuthLink();
   initAssistant();
+  initSearch();
   const io = new IntersectionObserver(
     entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }),
     { threshold: 0.15 }
