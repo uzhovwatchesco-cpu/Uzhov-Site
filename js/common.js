@@ -1,5 +1,6 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
+import { initAssistant } from './assistant.js';
 
 export const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -61,9 +62,26 @@ function renderFooter() {
   const translateUrl = 'https://translate.google.com/translate?sl=uk&tl=en&u=' + encodeURIComponent(location.href);
   footer.innerHTML = `
     <div class="container">
-      <img class="logo-mark footer-mark" src="${root}assets/logo/rhino-black.png" alt="">
-      <p>© ${new Date().getFullYear()} UZHOV · Labor solus ad astra ducit</p>
-      <p class="translate"><a href="${translateUrl}" target="_blank" rel="noopener">Read in English (Google Translate)</a></p>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <img class="logo-mark footer-mark" src="${root}assets/logo/rhino-black.png" alt="UZHOV">
+          <p>Labor solus ad astra ducit</p>
+          <p>Механічні годинники, у яких важлива кожна деталь.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Розділи</h4>
+          ${NAV.filter(n => n.href).map(n => `<a href="${root}${n.href}">${n.label}</a>`).join('')}
+        </div>
+        <div class="footer-col">
+          <h4>Сайт</h4>
+          <a href="${root}login.html">Вхід</a>
+          <a href="${translateUrl}" target="_blank" rel="noopener">Read in English</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© ${new Date().getFullYear()} UZHOV</p>
+        <p>Labor solus ad astra ducit</p>
+      </div>
     </div>`;
 }
 
@@ -100,6 +118,7 @@ export function initPage() {
   renderHeader();
   renderFooter();
   refreshAuthLink();
+  initAssistant();
   const io = new IntersectionObserver(
     entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }),
     { threshold: 0.15 }
